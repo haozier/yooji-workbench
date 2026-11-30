@@ -1,0 +1,6 @@
+/data/
+/.venv/
+/.python/
+/.pw-browsers/
+__pycache__/
+.DS_Store

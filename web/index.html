@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>哟鸡工作台</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='4' y1='2' x2='28' y2='30' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%230A84FF'/%3E%3Cstop offset='100%25' stop-color='%230062C4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M8.5 8.5C8.5 7.4 9.4 6.5 10.5 6.5H19.5C20.6 6.5 21.5 7.4 21.5 8.5V23.8C21.5 24.6 20.6 25.1 19.9 24.6L15 21.2L10.1 24.6C9.4 25.1 8.5 24.6 8.5 23.8V8.5Z' fill='%23FFFFFF'/%3E%3Cpath d='M13.2 11.4L18.1 14.3L13.2 17.2V11.4Z' fill='%230071E3'/%3E%3Cpath d='M24.2 5.2L25.1 8.1L28 9L25.1 9.9L24.2 12.8L23.3 9.9L20.4 9L23.3 8.1L24.2 5.2Z' fill='%23FF9F0A'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/styles.css?v=yooji-v9">
+  <script type="module" src="/assets/app.js?v=yooji-v9"></script>
+</head>
+<body>
+  <div class="bgfx" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" id="brand-link" href="#library">
+      <span id="brand-mark" class="brand-mark"></span>
+      <span>哟鸡工作台</span>
+    </a>
+
+    <div class="space-switch" id="space-switch" role="tablist" aria-label="一级工作空间">
+      <a href="#library" class="space-btn active" data-space="topics" role="tab" aria-selected="true">选题工作台</a>
+      <a href="#accounts-overview" class="space-btn" data-space="accounts" role="tab" aria-selected="false">📊 账号数据</a>
+    </div>
+
+    <nav class="topnav" id="nav-topics" aria-label="选题工作台导航">
+      <a href="#library" data-nav="library"><span data-icon="video"></span>作品库 <span class="nav-count" id="nav-count-library"></span></a>
+      <a href="#topics" data-nav="topics"><span data-icon="bookmark"></span>选题收藏 <span class="nav-count" id="nav-count-topics"></span></a>
+      <a href="#assets" data-nav="assets"><span data-icon="sparkles"></span>素材库 <span class="nav-count" id="nav-count-assets"></span></a>
+      <a href="#creators" data-nav="creators"><span data-icon="users"></span>对标博主 <span class="nav-count" id="nav-count-creators"></span></a>
+      <a href="#quick" data-nav="quick"><span data-icon="file"></span>链接转录</a>
+    </nav>
+
+    <nav class="topnav" id="nav-accounts" aria-label="账号数据导航" hidden>
+      <a href="#accounts-overview" data-nav="accounts-overview">账号总览</a>
+      <a href="#accounts-works" data-nav="accounts-works">作品表现 <span class="nav-count" id="nav-count-ac-works"></span></a>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="right-group" id="right-topics">
+        <form class="link-bar" id="link-form">
+          <span id="link-icon" class="input-icon"></span>
+          <input id="global-link" name="link" type="text" placeholder="粘贴抖音链接或文案…" aria-label="抖音链接或分享文案" required>
+          <select class="link-intent" name="intent" aria-label="链接用途">
+            <option value="quick">转录作品</option>
+            <option value="creator">添加博主</option>
+          </select>
+          <button type="submit" class="link-submit">转录</button>
+        </form>
+        <button type="button" class="status-chip login-status" id="login-button">
+          <span class="status-dot good" aria-hidden="true"></span>
+          <span>抖音登录</span>
+        </button>
+      </div>
+
+      <div class="right-group" id="right-accounts" hidden>
+        <button type="button" class="status-chip" id="ac-status-pill" data-ac-action="open-platforms">
+          <span class="ac-dots" id="ac-status-dots" aria-hidden="true">
+            <i class="ac-dot"></i><i class="ac-dot"></i><i class="ac-dot"></i>
+          </span>
+          <span id="ac-status-text">平台状态</span>
+        </button>
+        <button type="button" class="button primary compact" id="ac-sync-all" data-ac-action="sync-all" title="一键对抖音、小红书、视频号执行日常同步（自动覆盖近 15 天作品，随机真人停顿）">↻ 一键同步三平台（日常）</button>
+      </div>
+
+      <a class="status-chip job-toggle" id="job-toggle" href="#tasks" data-nav="tasks">
+        <span class="status-dot" id="job-dot" aria-hidden="true"></span>
+        <span>任务记录</span>
+        <small id="job-count"></small>
+      </a>
+    </div>
+  </header>
+
+  <main id="page" class="workspace" tabindex="-1">
+    <div class="empty-boot"><div class="empty">正在加载工作台…</div></div>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-body"></div></dialog>
+  <section id="task-progress" class="task-progress" hidden aria-label="任务进度"></section>
+  <div id="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>
